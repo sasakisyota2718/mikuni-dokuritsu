@@ -103,6 +103,14 @@ h1,h2,h3,p{margin:0}
 .strip figure:hover img{transform:scale(1.08)}
 .strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:12px;font-weight:700;color:#f7e7a1}
 @media (prefers-reduced-motion:reduce){.mm,.peek,.walker,.burst{display:none!important}}
+.snd .short{display:none}
+@media (max-width:600px){
+ .pokes{left:10px;bottom:12px;min-height:44px;padding:0 12px;font-size:11px;max-width:calc(50vw - 16px)}
+ .pokes .long{display:none}
+ .snd{right:10px;bottom:12px;padding:0 14px;min-height:44px;gap:8px}
+ .snd .long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .snd .short{display:inline;font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -335,9 +343,9 @@ MIKUNI DOKURITSU COMMITTEE PRESENTS　A SHOTA SASAKI FILM　"MIKUNI, DOKURITSU S
 <p>※本作はフィクションであり、実在の映画・団体・映画祭とは関係のないパロディです。</p>
 </footer>
 
-<button class="pokes" id="pokes" type="button" title="押すと三國を追い払う／呼び戻す">つついた三國 <b id="pokeN">0</b> 回 ・ <span id="mmState">追い払う</span></button>
+<button class="pokes" id="pokes" type="button" title="押すと三國を追い払う／呼び戻す"><span class="long">つついた三國 </span><b id="pokeN">0</b> 回 ・ <span id="mmState">追い払う</span></button>
 <div class="mm" id="mm" aria-hidden="true"><div class="spr px" id="mmSpr"></div><span class="bub" id="mmBub"></span></div>
-<button class="snd" id="snd" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sndTxt">♪ 音楽を流す</span></button>
+<button class="snd" id="snd" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="short" aria-hidden="true">♪</span><span id="sndTxt" class="long">♪ 音楽を流す</span></button>
 <audio id="bgmMain" src="assets/music/main.mp3" loop preload="none"></audio>
 <audio id="bgmRich" src="assets/music/narikin.mp3" loop preload="none"></audio>
 
