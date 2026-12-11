@@ -4,85 +4,162 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>映画『三國、独立するってよ。』公式サイト</title>
+<meta name="description" content="雪の札幌で、ひとつの噂が走り出す。佐々木翔太監督作品『三國、独立するってよ。』2028年1月1日、独立。">
 <meta property="og:title" content="映画『三國、独立するってよ。』公式サイト">
-<meta property="og:description" content="いつもの日常が、少しだけ変わる。2028年1月1日、独立。">
-<meta property="og:image" content="assets/poster.jpg">
-
+<meta property="og:description" content="雪の札幌で、ひとつの噂が走り出す。佐々木翔太監督作品。2028年1月1日、独立。">
+<meta property="og:image" content="https://sasakisyota2718.github.io/mikuni-dokuritsu/assets/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Zen+Kaku+Gothic+New:wght@400;700;900&amp;family=Zen+Maru+Gothic:wght@700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Zen+Maru+Gothic:wght@700&family=Zen+Old+Mincho:wght@700;900&family=Oswald:wght@300;500&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0b0b0c}
-a{color:#FFD60A}a:hover{color:#fff}
+:root{--y:#FFD60A;--ink:#0b0b0c;--paper:#f5f3ea;--mute:#a9a69c;--gold1:#f7e7a1;--gold2:#d4af37;--gold3:#8a6a12;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:'Zen Kaku Gothic New',sans-serif;overflow-x:hidden}
+a{color:var(--y)}a:hover{color:#fff}
+h1,h2,h3,p{margin:0}
+.dela{font-family:'Dela Gothic One',sans-serif;font-weight:400}
+.mincho{font-family:'Zen Old Mincho',serif}
+.osw{font-family:'Oswald',sans-serif}
+.label{color:var(--y);font-weight:900;letter-spacing:.3em;font-size:13px}
+.wrap{max-width:1160px;margin:0 auto}
+.sec{padding:clamp(72px,10vw,140px) var(--pad)}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes rise{from{opacity:0;transform:translateY(40px) rotate(-4deg)}to{opacity:1;transform:translateY(0) rotate(-4deg)}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.mq{animation:mq 28s linear infinite}
+@keyframes snow{from{transform:translate3d(0,-10vh,0)}to{transform:translate3d(var(--dx),110vh,0)}}
+@keyframes shine{from{background-position:-200% 0}to{background-position:200% 0}}
+@keyframes coin{0%{transform:translateY(-20vh) rotateY(0)}100%{transform:translateY(120vh) rotateY(1080deg)}}
+.mq{animation:mq 32s linear infinite}
 .rise{animation:rise 1.1s cubic-bezier(.2,.8,.2,1) .3s both}
 .fade{animation:fade 1.4s ease 1s both}
-.nav a{color:#fff;text-decoration:none}.nav a:hover{color:#FFD60A}
-.still{transition:transform .5s ease}.still:hover{transform:scale(1.04)}
+.fade2{animation:fade 1.4s ease 1.6s both}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.snow i{position:absolute;top:0;border-radius:50%;background:#fff;opacity:.8;animation:snow linear infinite}
+.nav a{color:#fff;text-decoration:none}.nav a:hover{color:var(--y)}
+.still{transition:transform .6s ease}.still:hover{transform:scale(1.05)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;text-decoration:none;font-weight:900;letter-spacing:.1em;border-radius:999px}
+.gold{background:linear-gradient(100deg,var(--gold3) 0%,var(--gold2) 25%,var(--gold1) 45%,var(--gold2) 60%,var(--gold3) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+.laurel{display:flex;align-items:center;gap:10px;color:#e9e2c6;text-align:center;font-size:11px;line-height:1.5;letter-spacing:.08em}
+.laurel svg{flex:none}
+.coins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.coins i{position:absolute;top:0;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6c8,#d4af37 55%,#7a5c0e);box-shadow:0 0 6px rgba(212,175,55,.6);animation:coin linear infinite}
+.loc{background:#141416;border:1px solid #2a2a2d;padding:26px;display:flex;flex-direction:column;gap:12px;transition:border-color .3s,transform .3s}
+.loc:hover{border-color:var(--y);transform:translateY(-4px)}
+.num{font-family:'Oswald',sans-serif;font-size:44px;font-weight:500;color:var(--y);line-height:1}
+.rich{background:#120f06;border:1px solid #5a4510;padding:26px;display:flex;flex-direction:column;gap:10px}
+.billing{font-family:'Oswald',sans-serif;font-weight:300;letter-spacing:.06em;line-height:1.35;color:#cfcabd;text-transform:uppercase;transform:scaleY(1.35);transform-origin:top;text-align:center}
+@media (max-width:640px){.billing{transform:scaleY(1.2)}}
 </style>
-
-<style>html{scroll-behavior:smooth}</style>
 </head>
 <body>
-<div style="width:100%;min-height:100vh;background:#0b0b0c;color:#f5f3ea;font-family:'Zen Kaku Gothic New',sans-serif;overflow:hidden">
 
-<header class="nav" style="position:absolute;top:0;left:0;right:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:24px clamp(20px,4vw,56px);font-weight:700;letter-spacing:.12em;font-size:13px">
-<div style="font-family:'Dela Gothic One',sans-serif;font-size:18px;letter-spacing:.04em;color:#fff">三國、独立するってよ。</div>
-<nav style="display:flex;flex-wrap:wrap;gap:24px">
-<a href="#story">STORY</a><a href="#trailer">TRAILER</a><a href="#gallery">GALLERY</a><a href="#comment">COMMENT</a><a href="#cast">CAST</a>
+<header class="nav" style="position:absolute;top:0;left:0;right:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:24px var(--pad);font-weight:700;letter-spacing:.12em;font-size:13px">
+<div class="dela" style="font-size:18px;letter-spacing:.04em;color:#fff">三國、独立するってよ。</div>
+<nav style="display:flex;flex-wrap:wrap;gap:22px">
+<a href="#story">STORY</a><a href="#trailer">TRAILER</a><a href="#sapporo">SAPPORO</a><a href="#narikin">その後</a><a href="#director">DIRECTOR</a><a href="#credit">CREDIT</a>
 </nav>
 </header>
 
-<section style="position:relative;height:100vh;min-height:640px;overflow:hidden">
-<video src="assets/trailer.mp4" autoplay muted loop playsinline poster="assets/still1.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.1)"></video>
-<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.15) 55%,rgba(11,11,12,.95) 100%)"></div>
-<div style="position:absolute;left:0;right:0;bottom:clamp(56px,9vh,110px);padding:0 clamp(20px,4vw,56px);display:flex;flex-direction:column;gap:28px">
-<p class="fade" style="margin:0;font-family:'Zen Maru Gothic',sans-serif;font-size:clamp(18px,2.2vw,28px);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)">いつもの日常が、少しだけ変わる。</p>
-<h1 class="rise" style="margin:0;align-self:flex-start;background:#FFD60A;color:#0b0b0c;font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:clamp(44px,8.4vw,128px);line-height:1.08;padding:.12em .3em .16em;box-shadow:12px 12px 0 #0b0b0c;transform:rotate(-4deg)">三國、<br>独立するってよ。</h1>
-<div class="fade" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:12px">
-<p style="margin:0;font-family:'Dela Gothic One',sans-serif;font-size:clamp(22px,2.6vw,34px);color:#fff">近日、独立。</p>
-<a href="#trailer" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;background:#fff;color:#0b0b0c;text-decoration:none;font-weight:900;letter-spacing:.1em;border-radius:999px">
-<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M2 1 L13 7 L2 13 Z" fill="#0b0b0c"></path></svg>予告編を観る</a>
-<a href="#cast" style="display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border:2px solid #fff;color:#fff;text-decoration:none;font-weight:900;letter-spacing:.1em;border-radius:999px">前売券（応援）</a>
+<!-- HERO -->
+<section style="position:relative;height:100vh;min-height:700px;overflow:hidden">
+<video src="assets/trailer.mp4" autoplay muted loop playsinline poster="assets/still1.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05) brightness(.92)"></video>
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 30%,rgba(10,20,40,.2) 55%,rgba(11,11,12,.97) 100%)"></div>
+<div class="snow" aria-hidden="true" id="snow"></div>
+<div style="position:absolute;left:0;right:0;bottom:clamp(48px,8vh,100px);padding:0 var(--pad);display:flex;flex-direction:column;gap:24px;z-index:3">
+<p class="fade mincho" style="font-size:clamp(15px,1.6vw,20px);letter-spacing:.4em;color:#fff">佐々木翔太 監督作品</p>
+<p class="fade" style="font-family:'Zen Maru Gothic',sans-serif;font-size:clamp(18px,2.2vw,28px);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)">雪の札幌で、いつもの日常が、少しだけ変わる。</p>
+<h1 class="rise dela" style="align-self:flex-start;background:var(--y);color:var(--ink);font-size:clamp(44px,8.4vw,128px);line-height:1.08;padding:.12em .3em .16em;box-shadow:12px 12px 0 var(--ink);transform:rotate(-4deg)">三國、<br>独立するってよ。</h1>
+<div class="fade2" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:10px">
+<p class="dela" style="font-size:clamp(22px,2.6vw,34px);color:#fff">2028.1.1 独立。</p>
+<a class="btn" href="#trailer" style="background:#fff;color:var(--ink)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M2 1 L13 7 L2 13 Z" fill="#0b0b0c"/></svg>予告編を観る</a>
+<a class="btn" href="#narikin" style="border:2px solid #fff;color:#fff">その後を見る</a>
+</div>
+<div class="fade2" style="display:flex;flex-wrap:wrap;gap:22px 34px;margin-top:6px">
+<div class="laurel"><svg aria-hidden="true" width="22" height="46" viewBox="0 0 22 46"><path d="M18 2C8 10 4 22 8 44M8 12c-4 0-6-3-6-6 4 0 6 3 6 6zm-1 10c-4 1-6-2-7-5 4-1 6 2 7 5zm0 10c-4 2-7 0-7-3 4-2 6 0 7 3z" fill="none" stroke="#e9e2c6" stroke-width="1.4"/></svg><span>札幌インディペンデント<br>映画祭 2028<br><b>グランプリ（予定）</b></span><svg aria-hidden="true" width="22" height="46" viewBox="0 0 22 46" style="transform:scaleX(-1)"><path d="M18 2C8 10 4 22 8 44M8 12c-4 0-6-3-6-6 4 0 6 3 6 6zm-1 10c-4 1-6-2-7-5 4-1 6 2 7 5zm0 10c-4 2-7 0-7-3 4-2 6 0 7 3z" fill="none" stroke="#e9e2c6" stroke-width="1.4"/></svg></div>
+<div class="laurel"><svg aria-hidden="true" width="22" height="46" viewBox="0 0 22 46"><path d="M18 2C8 10 4 22 8 44M8 12c-4 0-6-3-6-6 4 0 6 3 6 6zm-1 10c-4 1-6-2-7-5 4-1 6 2 7 5zm0 10c-4 2-7 0-7-3 4-2 6 0 7 3z" fill="none" stroke="#e9e2c6" stroke-width="1.4"/></svg><span>すすきの<br>国際カレー映画祭<br><b>最優秀大盛り賞</b></span><svg aria-hidden="true" width="22" height="46" viewBox="0 0 22 46" style="transform:scaleX(-1)"><path d="M18 2C8 10 4 22 8 44M8 12c-4 0-6-3-6-6 4 0 6 3 6 6zm-1 10c-4 1-6-2-7-5 4-1 6 2 7 5zm0 10c-4 2-7 0-7-3 4-2 6 0 7 3z" fill="none" stroke="#e9e2c6" stroke-width="1.4"/></svg></div>
 </div>
 </div>
 </section>
 
-<div style="background:#FFD60A;color:#0b0b0c;overflow:hidden;padding:14px 0;border-top:3px solid #0b0b0c;border-bottom:3px solid #0b0b0c">
-<div class="mq" style="display:flex;width:max-content;font-family:'Dela Gothic One',sans-serif;font-size:22px;white-space:nowrap">
-<span style="padding-right:48px">いつもの日常が、少しだけ変わる。 ★ その一歩が、みんなを動かす。 ★ 三國、独立するってよ。 ★ いつもの日常が、少しだけ変わる。 ★ その一歩が、みんなを動かす。 ★ 三國、独立するってよ。 ★</span>
-<span style="padding-right:48px">いつもの日常が、少しだけ変わる。 ★ その一歩が、みんなを動かす。 ★ 三國、独立するってよ。 ★ いつもの日常が、少しだけ変わる。 ★ その一歩が、みんなを動かす。 ★ 三國、独立するってよ。 ★</span>
+<div style="background:var(--y);color:var(--ink);overflow:hidden;padding:14px 0;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)">
+<div class="mq dela" style="display:flex;width:max-content;font-size:22px;white-space:nowrap">
+<span style="padding-right:48px">雪の札幌で、いつもの日常が、少しだけ変わる。 ★ その一歩が、みんなを動かす。 ★ 三國、独立するってよ。 ★ 監督 佐々木翔太 ★ 2028.1.1 独立 ★ </span>
+<span style="padding-right:48px">雪の札幌で、いつもの日常が、少しだけ変わる。 ★ その一歩が、みんなを動かす。 ★ 三國、独立するってよ。 ★ 監督 佐々木翔太 ★ 2028.1.1 独立 ★ </span>
 </div>
 </div>
 
-<section id="story" style="max-width:1160px;margin:0 auto;padding:clamp(72px,10vw,140px) clamp(20px,4vw,56px);display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<!-- STORY -->
+<section id="story" class="sec">
+<div class="wrap" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center">
 <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:22px">
-<p style="margin:0;color:#FFD60A;font-weight:900;letter-spacing:.3em;font-size:13px">STORY</p>
-<h2 style="margin:0;font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:clamp(30px,3.6vw,48px);line-height:1.35;color:#fff">噂だけが、<br>先に走り出した。</h2>
-<p style="margin:0;font-size:17px;line-height:2;color:#d9d6cc">本屋で立ち読みして、コーヒーを片手に、いつもの店でカレーを食べる。三國の毎日は、いつだって変わらない――はずだった。</p>
-<p style="margin:0;font-size:17px;line-height:2;color:#d9d6cc">ある金曜日、ひとつの噂が街を駆け抜ける。「三國、独立するってよ。」同僚はざわつき、常連はうなずき、カレー屋の店主はなぜか大盛りにした。</p>
-<p style="margin:0;font-size:17px;line-height:2;color:#d9d6cc">当の本人は、今日もいつも通りカレーを食べている。<br>その一歩が、みんなを動かすとも知らずに。</p>
+<p class="label">STORY</p>
+<h2 class="dela" style="font-size:clamp(30px,3.6vw,48px);line-height:1.35;color:#fff">噂だけが、<br>雪より先に積もっていく。</h2>
+<p style="font-size:17px;line-height:2;color:#d9d6cc">札幌・大通。本屋で立ち読みして、コーヒーを片手に地下街を抜け、いつものスープカレー屋で辛さ3番を頼む。三國の冬は、毎年変わらない――はずだった。</p>
+<p style="font-size:17px;line-height:2;color:#d9d6cc">ある金曜日、テレビ塔の下からひとつの噂が街を駆け抜ける。「三國、独立するってよ。」地下鉄東西線の車内はざわつき、すすきのの常連はうなずき、カレー屋の店主はなぜかライスを大盛りにした。</p>
+<p style="font-size:17px;line-height:2;color:#d9d6cc">当の本人は、今日もいつも通りカレーを食べている。<br>その一歩が、札幌じゅうを動かすとも知らずに。</p>
 </div>
 <div style="flex:1 1 360px;min-width:0;max-width:460px;margin:0 auto">
 <img src="assets/poster.jpg" alt="映画『三國、独立するってよ。』ポスター" style="display:block;width:100%;aspect-ratio:2/3;object-fit:cover;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:rotate(2deg)">
 </div>
+</div>
 </section>
 
-<section id="trailer" style="background:#141416;padding:clamp(64px,8vw,120px) clamp(20px,4vw,56px)">
+<!-- TRAILER -->
+<section id="trailer" class="sec" style="background:#141416">
 <div style="max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
-<h2 style="margin:0;font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:clamp(36px,5vw,64px);color:#fff;letter-spacing:.04em">TRAILER</h2>
-<p style="margin:0;color:#a9a69c;font-size:15px">本予告｜10秒（※ほぼカレー）</p>
+<h2 class="dela" style="font-size:clamp(36px,5vw,64px);color:#fff;letter-spacing:.04em">TRAILER</h2>
+<p style="color:var(--mute);font-size:15px">本予告｜10秒（※ほぼカレー）</p>
 </div>
-<video src="assets/trailer.mp4" controls playsinline preload="metadata" poster="assets/still4.jpg" style="display:block;width:100%;aspect-ratio:16/9;background:#000;border:3px solid #FFD60A"></video>
+<video src="assets/trailer.mp4" controls playsinline preload="metadata" poster="assets/still4.jpg" style="display:block;width:100%;aspect-ratio:16/9;background:#000;border:3px solid var(--y)"></video>
 </div>
 </section>
 
-<section id="gallery" style="padding:clamp(64px,8vw,120px) clamp(20px,4vw,56px)">
-<div style="max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
-<h2 style="margin:0;font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:clamp(36px,5vw,64px);color:#fff;letter-spacing:.04em">GALLERY</h2>
+<!-- SAPPORO -->
+<section id="sapporo" class="sec" style="position:relative;background:linear-gradient(180deg,#0b0b0c 0%,#0d1622 100%)">
+<div class="wrap" style="display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<p class="label">LOCATION</p>
+<h2 class="dela" style="font-size:clamp(32px,4.4vw,56px);color:#fff">オール札幌ロケ。</h2>
+<p style="font-size:16px;line-height:1.9;color:#cfd6df;max-width:640px">氷点下の街で、噂と湯気が立ちのぼる。物語の舞台を、ロケ地マップでたどる。</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
+<div class="loc"><span class="num">01</span><h3 class="dela" style="font-size:22px;color:#fff">大通公園・テレビ塔</h3><p style="font-size:15px;line-height:1.8;color:#cfcabd">噂が最初に走り出した場所。雪像の前で、同僚Aが二度見する。</p></div>
+<div class="loc"><span class="num">02</span><h3 class="dela" style="font-size:22px;color:#fff">行きつけのスープカレー屋</h3><p style="font-size:15px;line-height:1.8;color:#cfcabd">辛さ3番、チキンレッグ、ライス大盛り。人生の決断はいつもここ。</p></div>
+<div class="loc"><span class="num">03</span><h3 class="dela" style="font-size:22px;color:#fff">札幌市時計台</h3><p style="font-size:15px;line-height:1.8;color:#cfcabd">独立を誓う場所。「思ったより小さいな」とつぶやく名シーン。</p></div>
+<div class="loc"><span class="num">04</span><h3 class="dela" style="font-size:22px;color:#fff">すすきの交差点</h3><p style="font-size:15px;line-height:1.8;color:#cfcabd">ニッカの看板の下、成金になった三國が初めて「ここは俺が」と言う。</p></div>
+</div>
+</div>
+</section>
+
+<!-- NARIKIN -->
+<section id="narikin" class="sec" style="position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#2a2008 0%,#0b0b0c 70%)">
+<div class="coins" aria-hidden="true" id="coins"></div>
+<div class="wrap" style="position:relative;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center">
+<p class="label" style="color:var(--gold2)">AFTER THE INDEPENDENCE</p>
+<h2 class="dela gold" style="font-size:clamp(34px,5.6vw,76px);line-height:1.25">独立から3年。<br>三國は――成金になった。</h2>
+<p style="font-size:16px;line-height:1.9;color:#d8cfae;max-width:620px">スープカレーのトッピングは、もう迷わない。全部のせ。</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px">
+<div class="rich"><p class="osw" style="color:var(--gold2);font-size:13px;letter-spacing:.2em">CASE 01</p><h3 class="dela" style="font-size:21px;color:#f7e7a1">トッピング全部のせ</h3><p style="font-size:15px;line-height:1.8;color:#cfc4a0">ラムチョップ、角煮、揚げ餅。辛さは「成金の気分で」。</p></div>
+<div class="rich"><p class="osw" style="color:var(--gold2);font-size:13px;letter-spacing:.2em">CASE 02</p><h3 class="dela" style="font-size:21px;color:#f7e7a1">ジンギスカン貸切</h3><p style="font-size:15px;line-height:1.8;color:#cfc4a0">サッポロビール園のジョッキで乾杯。煙の向こうに金の腕時計。</p></div>
+<div class="rich"><p class="osw" style="color:var(--gold2);font-size:13px;letter-spacing:.2em">CASE 03</p><h3 class="dela" style="font-size:21px;color:#f7e7a1">雪まつりに自分の雪像</h3><p style="font-size:15px;line-height:1.8;color:#cfc4a0">高さ5m。もちろんカレーを食べているポーズ。</p></div>
+<div class="rich"><p class="osw" style="color:var(--gold2);font-size:13px;letter-spacing:.2em">CASE 04</p><h3 class="dela" style="font-size:21px;color:#f7e7a1">札束で暖をとる</h3><p style="font-size:15px;line-height:1.8;color:#cfc4a0">北海道の冬は寒い。灯油代は、もう気にしない。</p></div>
+</div>
+<div style="align-self:center;text-align:center;border:2px solid var(--gold2);padding:26px 40px;display:flex;flex-direction:column;gap:8px;background:rgba(20,15,4,.8)">
+<p class="osw" style="color:var(--gold2);letter-spacing:.3em;font-size:12px">COMING SOON — SEQUEL</p>
+<p class="dela gold" style="font-size:clamp(24px,3.4vw,40px)">『三國、成金になるってよ。』</p>
+<p style="font-size:14px;color:#d8cfae">2031年冬、すすきのから全国へ（たぶん）</p>
+</div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="sec">
+<div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+<h2 class="dela" style="font-size:clamp(36px,5vw,64px);color:#fff;letter-spacing:.04em">GALLERY</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
 <div style="overflow:hidden;aspect-ratio:16/10"><img class="still" src="assets/still1.jpg" alt="本屋でコーヒーを持つ三國" style="width:100%;height:100%;object-fit:cover;display:block"></div>
 <div style="overflow:hidden;aspect-ratio:16/10"><img class="still" src="assets/still2.jpg" alt="カレーを前にする三國" style="width:100%;height:100%;object-fit:cover;display:block"></div>
@@ -92,53 +169,65 @@ a{color:#FFD60A}a:hover{color:#fff}
 </div>
 </section>
 
-<section id="comment" style="background:#FFD60A;color:#0b0b0c;padding:clamp(64px,8vw,120px) clamp(20px,4vw,56px)">
-<div style="max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
-<h2 style="margin:0;font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:clamp(30px,4vw,52px)">各界から、ざわめきの声。</h2>
+<!-- COMMENTS -->
+<section id="comment" class="sec" style="background:var(--y);color:var(--ink)">
+<div class="wrap" style="display:flex;flex-direction:column;gap:36px">
+<h2 class="dela" style="font-size:clamp(30px,4vw,52px)">札幌じゅうから、ざわめきの声。</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
-
-<div style="background:#0b0b0c;color:#f5f3ea;padding:28px;display:flex;flex-direction:column;gap:16px">
-<p style="margin:0;font-size:17px;line-height:1.85;font-weight:700">「あいつがいなくなったら、うちのカレーは誰が食べるんだ。」</p>
-<p style="margin:0;font-size:13px;color:#FFD60A;letter-spacing:.08em">―― 行きつけのカレー屋 店主</p>
-</div>
-
-<div style="background:#0b0b0c;color:#f5f3ea;padding:28px;display:flex;flex-direction:column;gap:16px">
-<p style="margin:0;font-size:17px;line-height:1.85;font-weight:700">「立ち読みの姿勢に、すでに覚悟が出ていた。」</p>
-<p style="margin:0;font-size:13px;color:#FFD60A;letter-spacing:.08em">―― 本屋の常連客</p>
-</div>
-
-<div style="background:#0b0b0c;color:#f5f3ea;padding:28px;display:flex;flex-direction:column;gap:16px">
-<p style="margin:0;font-size:17px;line-height:1.85;font-weight:700">「最初はただの噂だと思っていた。今は、ちょっと羨ましい。」</p>
-<p style="margin:0;font-size:13px;color:#FFD60A;letter-spacing:.08em">―― ざわつく同僚A</p>
-</div>
-
-<div style="background:#0b0b0c;color:#f5f3ea;padding:28px;display:flex;flex-direction:column;gap:16px">
-<p style="margin:0;font-size:17px;line-height:1.85;font-weight:700">「コーヒーの持ち方が、もう社長だった。」</p>
-<p style="margin:0;font-size:13px;color:#FFD60A;letter-spacing:.08em">―― 駅前のコーヒースタンド</p>
-</div>
-
+<div style="background:var(--ink);color:var(--paper);padding:28px;display:flex;flex-direction:column;gap:16px"><p style="font-size:17px;line-height:1.85;font-weight:700">「あいつがいなくなったら、うちのスープカレーは誰が食べるんだ。」</p><p style="font-size:13px;color:var(--y);letter-spacing:.08em">―― 行きつけのスープカレー屋 店主</p></div>
+<div style="background:var(--ink);color:var(--paper);padding:28px;display:flex;flex-direction:column;gap:16px"><p style="font-size:17px;line-height:1.85;font-weight:700">「立ち読みの姿勢に、すでに覚悟が出ていた。」</p><p style="font-size:13px;color:var(--y);letter-spacing:.08em">―― 大通の本屋の常連客</p></div>
+<div style="background:var(--ink);color:var(--paper);padding:28px;display:flex;flex-direction:column;gap:16px"><p style="font-size:17px;line-height:1.85;font-weight:700">「東西線で隣に座ったとき、もう社長の匂いがした。」</p><p style="font-size:13px;color:var(--y);letter-spacing:.08em">―― 地下鉄でたまたま隣だった人</p></div>
+<div style="background:var(--ink);color:var(--paper);padding:28px;display:flex;flex-direction:column;gap:16px"><p style="font-size:17px;line-height:1.85;font-weight:700">「最初はただの噂だと思っていた。今は、ちょっと奢ってほしい。」</p><p style="font-size:13px;color:var(--y);letter-spacing:.08em">―― ざわつく同僚A</p></div>
 </div>
 </div>
 </section>
 
-<section id="cast" style="padding:clamp(72px,9vw,130px) clamp(20px,4vw,56px)">
-<div style="max-width:880px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">
-<p style="margin:0;color:#FFD60A;font-weight:900;letter-spacing:.3em;font-size:13px">CAST / STAFF</p>
-<p style="margin:0;font-family:'Dela Gothic One',sans-serif;font-size:clamp(40px,6vw,76px);color:#fff">三國</p>
-<p style="margin:0;font-size:16px;line-height:2.1;color:#d9d6cc">カレー屋の店主　本屋の常連　ざわつく同僚たち</p>
-<p style="margin:0;font-size:14px;line-height:2.1;color:#a9a69c">監督・脚本：[監督名]　企画：三國独立委員会<br>主題歌：「少しだけ変わる」</p>
-<div style="margin-top:28px;border:3px solid #FFD60A;padding:24px 36px;display:flex;flex-direction:column;gap:8px">
-<p style="margin:0;font-family:'Dela Gothic One',sans-serif;font-size:clamp(24px,3vw,36px);color:#FFD60A">[独立日] 全国のいつもの店で公開</p>
-<p style="margin:0;font-size:14px;color:#d9d6cc">前売特典：カレー大盛り無料（※店主の気分次第）</p>
+<!-- DIRECTOR -->
+<section id="director" class="sec" style="position:relative;overflow:hidden;background:#060607">
+<div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(255,214,10,.12),transparent 60%)"></div>
+<div style="position:relative;max-width:920px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center">
+<p class="label">DIRECTOR</p>
+<p class="mincho" style="font-size:clamp(15px,1.6vw,19px);letter-spacing:.5em;color:#cfcabd">監督・脚本</p>
+<h2 class="mincho" style="font-weight:900;font-size:clamp(52px,9vw,120px);letter-spacing:.12em;line-height:1.1;color:#fff;text-shadow:0 0 40px rgba(255,214,10,.25)">佐々木翔太</h2>
+<p class="osw" style="font-size:clamp(14px,1.6vw,18px);letter-spacing:.6em;color:var(--y)">SHOTA SASAKI</p>
+<div style="width:64px;height:2px;background:var(--y)"></div>
+<p class="mincho" style="font-size:clamp(17px,1.9vw,22px);line-height:2.1;color:#e6e1d3;max-width:640px">「噂を撮りたかったのではない。<br>カレーを食べる男の背中に、覚悟を撮りたかった。」</p>
+<p style="font-size:13px;color:var(--mute)">―― 監督コメント</p>
+</div>
+</section>
+
+<!-- CREDIT -->
+<section id="credit" class="sec" style="border-top:1px solid #1d1d20">
+<div style="max-width:880px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:30px;text-align:center">
+<p class="label">CAST / STAFF</p>
+<p class="dela" style="font-size:clamp(40px,6vw,76px);color:#fff">三國</p>
+<p style="font-size:16px;line-height:2.1;color:#d9d6cc">スープカレー屋の店主　大通の本屋の常連　ざわつく同僚たち　すすきのの人々</p>
+<div class="billing" style="font-size:clamp(12px,1.5vw,15px);max-width:760px;margin-bottom:40px">
+MIKUNI DOKURITSU COMMITTEE PRESENTS　A SHOTA SASAKI FILM　"MIKUNI, DOKURITSU SURUTTEYO."<br>STARRING MIKUNI　DIRECTED AND WRITTEN BY SHOTA SASAKI　PRODUCED BY 三國独立委員会<br>LOCATION SAPPORO, HOKKAIDO　CATERING BY THE USUAL SOUP CURRY SHOP　MUSIC 「少しだけ変わる」
+</div>
+<div style="border:3px solid var(--y);padding:24px 36px;display:flex;flex-direction:column;gap:8px">
+<p class="dela" style="font-size:clamp(22px,3vw,36px);color:var(--y)">2028年1月1日 札幌から全国公開</p>
+<p style="font-size:14px;color:#d9d6cc">前売特典：スープカレー ライス大盛り無料（※店主の気分次第）</p>
 </div>
 </div>
 </section>
 
-<footer style="border-top:1px solid #2a2a2d;padding:36px clamp(20px,4vw,56px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px;color:#8f8c83">
-<p style="margin:0">© 2026「三國、独立するってよ。」製作委員会</p>
-<p style="margin:0">※本作はフィクションであり、実在の映画とは関係のないパロディです。</p>
+<footer style="border-top:1px solid #2a2a2d;padding:36px var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px;color:#8f8c83">
+<p>© 2026「三國、独立するってよ。」製作委員会</p>
+<p>※本作はフィクションであり、実在の映画・団体・映画祭とは関係のないパロディです。</p>
 </footer>
 
-</div>
+<script>
+(function(){
+  var s=document.getElementById('snow'),c=document.getElementById('coins');
+  for(var i=0;i<60;i++){var e=document.createElement('i'),z=2+Math.random()*4;
+    e.style.cssText='left:'+(Math.random()*100)+'%;width:'+z+'px;height:'+z+'px;opacity:'+(.4+Math.random()*.5)+';animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+(Math.random()*16)+'s;--dx:'+(Math.random()*80-40)+'px';
+    s.appendChild(e);}
+  for(var j=0;j<18;j++){var k=document.createElement('i');
+    k.style.cssText='left:'+(Math.random()*100)+'%;animation-duration:'+(6+Math.random()*6)+'s;animation-delay:-'+(Math.random()*12)+'s;opacity:'+(.5+Math.random()*.5);
+    c.appendChild(k);}
+  var v=document.querySelector('video');if(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+})();
+</script>
 </body>
 </html>
