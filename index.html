@@ -105,8 +105,9 @@ h1,h2,h3,p{margin:0}
 @media (prefers-reduced-motion:reduce){.mm,.peek,.walker,.burst{display:none!important}}
 .snd .short{display:none}
 @media (max-width:600px){
- .pokes{left:10px;bottom:calc(34px + env(safe-area-inset-bottom));min-height:44px;padding:0 12px;font-size:11px;max-width:calc(50vw - 16px)}
+ .pokes{left:10px;bottom:calc(34px + env(safe-area-inset-bottom));min-height:44px;padding:0 12px;font-size:11px;gap:4px;white-space:nowrap;max-width:calc(100vw - 96px)}
  .pokes .long{display:none}
+ .pokes .gl{font-size:10px}
  .snd{right:10px;bottom:calc(34px + env(safe-area-inset-bottom));padding:0 14px;min-height:44px;gap:8px}
  .snd .long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
  .snd .short{display:inline;font-size:16px}
@@ -343,13 +344,15 @@ MIKUNI DOKURITSU COMMITTEE PRESENTS　A SHOTA SASAKI FILM　"MIKUNI, DOKURITSU S
 <p>※本作はフィクションであり、実在の映画・団体・映画祭とは関係のないパロディです。</p>
 </footer>
 
-<button class="pokes" id="pokes" type="button" title="押すと三國を追い払う／呼び戻す"><span class="long">つついた三國 </span><b id="pokeN">0</b> 回 ・ <span id="mmState">追い払う</span></button>
+<button class="pokes" id="pokes" type="button" title="押すと三國を追い払う／呼び戻す"><span class="long">つついた三國 </span><b id="pokeN">0</b> 回<span class="gl" hidden> ／ 全国 <b id="globalN">-</b></span> ・ <span id="mmState">追い払う</span></button>
 <div class="mm" id="mm" aria-hidden="true"><div class="spr px" id="mmSpr"></div><span class="bub" id="mmBub"></span></div>
 <button class="snd" id="snd" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="short" aria-hidden="true">♪</span><span id="sndTxt" class="long">♪ 音楽を流す</span></button>
 <audio id="bgmMain" src="assets/music/main.mp3" loop preload="none"></audio>
 <audio id="bgmRich" src="assets/music/narikin.mp3" loop preload="none"></audio>
 
 <script>
+// みんなでつついた回数（Google Apps Script のウェブアプリURL）。空なら自分の回数だけ表示
+var COUNTER_URL='';
 (function(){
   var s=document.getElementById('snow'),c=document.getElementById('coins');
   for(var i=0;i<60;i++){var e=document.createElement('i'),z=2+Math.random()*4;
@@ -410,7 +413,13 @@ MIKUNI DOKURITSU COMMITTEE PRESENTS　A SHOTA SASAKI FILM　"MIKUNI, DOKURITSU S
     mm.style.transform='translate('+Math.round(x-24)+'px,'+Math.round(y-33-(mv?Math.abs(Math.sin(t*10))*4:0))+'px)';
     requestAnimationFrame(loop);})();
   setInterval(function(){if(active)say(pick(isRich()?RICH:LINES));},6500);
-  function bump(){pokes++;pokeN.textContent=pokes;}
+  var pend=0,gTotal=null,gEl=document.getElementById('globalN'),glWrap=document.querySelector('.pokes .gl');
+  function showG(){if(gTotal==null)return;gEl.textContent=(gTotal+pend).toLocaleString('ja-JP');glWrap.hidden=false;}
+  function sendG(){if(!COUNTER_URL)return;var n=Math.min(pend,50);
+    fetch(COUNTER_URL+'?add='+n).then(function(r){return r.json()}).then(function(d){if(typeof d.total==='number'){pend-=n;gTotal=d.total;showG();}}).catch(function(){});}
+  if(COUNTER_URL){sendG();setInterval(function(){if(pend>0)sendG();},4000);
+    addEventListener('pagehide',function(){if(pend>0&&navigator.sendBeacon){var fd=new FormData();fd.append('add',Math.min(pend,50));navigator.sendBeacon(COUNTER_URL,fd);pend=0;}});}
+  function bump(){pokes++;pokeN.textContent=pokes;if(COUNTER_URL){pend++;showG();}}
   // click/tap burst
   addEventListener('click',function(e){if(!active||e.target.closest('a,button,input,video,label'))return;
     for(var i=0;i<7;i++){var b=document.createElement('div');b.className='burst px';b.style.backgroundImage='url('+face()+')';document.body.appendChild(b);
