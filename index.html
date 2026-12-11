@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>映画『三國、独立するってよ。』公式サイト</title>
 <meta name="description" content="雪の札幌で、ひとつの噂が走り出す。佐々木翔太監督作品『三國、独立するってよ。』2028年1月1日、独立。">
 <meta property="og:title" content="映画『三國、独立するってよ。』公式サイト">
@@ -70,7 +70,7 @@ h1,h2,h3,p{margin:0}
 .field input{min-height:48px;border:2px solid #3a3a3e;background:#141416;color:#fff;border-radius:10px;padding:0 14px;font-size:16px;font-family:inherit}
 .bar{height:10px;background:#2a2a2d;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--y);border-radius:99px}
 
-.snd{position:fixed;right:18px;bottom:18px;z-index:50;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--y);background:rgba(11,11,12,.85);color:#fff;font-weight:900;letter-spacing:.08em;font-size:14px;cursor:pointer;backdrop-filter:blur(6px);font-family:inherit}
+.snd{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:80;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--y);background:rgba(11,11,12,.85);color:#fff;font-weight:900;letter-spacing:.08em;font-size:14px;cursor:pointer;backdrop-filter:blur(6px);font-family:inherit}
 .snd .eq{display:flex;gap:3px;align-items:flex-end;height:16px}.snd .eq i{width:3px;background:var(--y);height:4px;border-radius:2px}
 .snd.on .eq i{animation:eq .9s ease-in-out infinite}.snd.on .eq i:nth-child(2){animation-delay:.2s}.snd.on .eq i:nth-child(3){animation-delay:.4s}.snd.on .eq i:nth-child(4){animation-delay:.6s}
 @keyframes eq{0%,100%{height:4px}50%{height:16px}}
@@ -93,7 +93,7 @@ h1,h2,h3,p{margin:0}
 .walker .f{width:48px;height:66px;animation:bob .3s steps(1) infinite alternate}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 .burst{position:fixed;z-index:61;pointer-events:none;width:24px;height:33px;left:0;top:0}
-.pokes{position:fixed;left:14px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(11,11,12,.85);border:2px solid #3a3a3e;color:#fff;font-size:12px;font-weight:700;backdrop-filter:blur(6px);font-family:inherit;cursor:pointer}
+.pokes{position:fixed;left:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:80;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(11,11,12,.85);border:2px solid #3a3a3e;color:#fff;font-size:12px;font-weight:700;backdrop-filter:blur(6px);font-family:inherit;cursor:pointer}
 .pokes b{color:var(--y);font-size:15px}
 .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:#000;padding:18px 10px;position:relative}
 .strip:before,.strip:after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 10px,#2a220c 10px 22px)}
@@ -105,9 +105,9 @@ h1,h2,h3,p{margin:0}
 @media (prefers-reduced-motion:reduce){.mm,.peek,.walker,.burst{display:none!important}}
 .snd .short{display:none}
 @media (max-width:600px){
- .pokes{left:10px;bottom:12px;min-height:44px;padding:0 12px;font-size:11px;max-width:calc(50vw - 16px)}
+ .pokes{left:10px;bottom:calc(34px + env(safe-area-inset-bottom));min-height:44px;padding:0 12px;font-size:11px;max-width:calc(50vw - 16px)}
  .pokes .long{display:none}
- .snd{right:10px;bottom:12px;padding:0 14px;min-height:44px;gap:8px}
+ .snd{right:10px;bottom:calc(34px + env(safe-area-inset-bottom));padding:0 14px;min-height:44px;gap:8px}
  .snd .long{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
  .snd .short{display:inline;font-size:16px}
 }
@@ -423,7 +423,7 @@ MIKUNI DOKURITSU COMMITTEE PRESENTS　A SHOTA SASAKI FILM　"MIKUNI, DOKURITSU S
     var side=pick(['left','right','bottom']),pos=15+Math.random()*60,hid,shown;
     if(side==='left'){p.style.left='0';p.style.top=pos+'vh';hid='translateX(-120px) rotate(-30deg)';shown='translateX(-28px) rotate(25deg)';}
     else if(side==='right'){p.style.right='0';p.style.top=pos+'vh';hid='translateX(120px) rotate(30deg) scaleX(-1)';shown='translateX(28px) rotate(-25deg) scaleX(-1)';}
-    else{p.style.bottom='0';p.style.left=pos+'vw';hid='translateY(150px)';shown='translateY(48px)';}
+    else{p.style.bottom='0';p.style.left='calc('+(30+Math.random()*25)+'vw - 48px)';hid='translateY(150px)';shown='translateY(48px)';}
     p.style.transform=hid;var bb=document.createElement('span');bb.className='bub';p.appendChild(bb);document.body.appendChild(p);
     requestAnimationFrame(function(){requestAnimationFrame(function(){p.style.transform=shown;say(pick(isRich()?RICH:['……独立するってよ','ばあ','見つけた？','ここにもいるよ']),bb,2400);});});
     var gone=false;function hide(){if(gone)return;gone=true;p.style.transform=hid;setTimeout(function(){p.remove()},700);schedulePeek();}
