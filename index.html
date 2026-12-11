@@ -69,6 +69,11 @@ h1,h2,h3,p{margin:0}
 .field{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:14px}
 .field input{min-height:48px;border:2px solid #3a3a3e;background:#141416;color:#fff;border-radius:10px;padding:0 14px;font-size:16px;font-family:inherit}
 .bar{height:10px;background:#2a2a2d;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--y);border-radius:99px}
+
+.snd{position:fixed;right:18px;bottom:18px;z-index:50;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--y);background:rgba(11,11,12,.85);color:#fff;font-weight:900;letter-spacing:.08em;font-size:14px;cursor:pointer;backdrop-filter:blur(6px);font-family:inherit}
+.snd .eq{display:flex;gap:3px;align-items:flex-end;height:16px}.snd .eq i{width:3px;background:var(--y);height:4px;border-radius:2px}
+.snd.on .eq i{animation:eq .9s ease-in-out infinite}.snd.on .eq i:nth-child(2){animation-delay:.2s}.snd.on .eq i:nth-child(3){animation-delay:.4s}.snd.on .eq i:nth-child(4){animation-delay:.6s}
+@keyframes eq{0%,100%{height:4px}50%{height:16px}}
 </style>
 </head>
 <body>
@@ -275,6 +280,10 @@ MIKUNI DOKURITSU COMMITTEE PRESENTS　A SHOTA SASAKI FILM　"MIKUNI, DOKURITSU S
 <p>※本作はフィクションであり、実在の映画・団体・映画祭とは関係のないパロディです。</p>
 </footer>
 
+<button class="snd" id="snd" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sndTxt">♪ 音楽を流す</span></button>
+<audio id="bgmMain" src="assets/music/main.mp3" loop preload="none"></audio>
+<audio id="bgmRich" src="assets/music/narikin.mp3" loop preload="none"></audio>
+
 <script>
 (function(){
   var s=document.getElementById('snow'),c=document.getElementById('coins');
@@ -302,6 +311,15 @@ MIKUNI DOKURITSU COMMITTEE PRESENTS　A SHOTA SASAKI FILM　"MIKUNI, DOKURITSU S
     document.getElementById('mine').scrollIntoView({behavior:'smooth',block:'center'});
   });
   render();
+
+  var btn=document.getElementById('snd'),txt=document.getElementById('sndTxt'),A=document.getElementById('bgmMain'),B=document.getElementById('bgmRich'),on=false,cur=A,rich=document.getElementById('narikin');
+  A.volume=0;B.volume=0;
+  function fade(a,to,ms){var st=a.volume,t0=performance.now();(function f(t){var k=Math.max(0,Math.min(1,(t-t0)/ms));a.volume=st+(to-st)*k;if(k<1)requestAnimationFrame(f);else if(to===0)a.pause();})(t0);}
+  function want(){var r=rich.getBoundingClientRect();return (r.top<innerHeight*.55&&r.bottom>innerHeight*.45)?B:A;}
+  function sync(){if(!on)return;var w=want();if(w!==cur){var old=cur;cur=w;fade(old,0,900);cur.play().catch(function(){});fade(cur,.8,900);}}
+  btn.addEventListener('click',function(){on=!on;btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);txt.textContent=on?'♪ 音楽を止める':'♪ 音楽を流す';
+    if(on){cur=want();cur.play().catch(function(){});fade(cur,.8,800);}else{fade(A,0,500);fade(B,0,500);}});
+  addEventListener('scroll',sync,{passive:true});
   var v=document.querySelector('video');if(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});}
 })();
 </script>
