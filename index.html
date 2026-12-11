@@ -79,6 +79,28 @@ h1,h2,h3,p{margin:0}
 @keyframes slideIn{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}
 .tbc-blink{animation:tbc 1.6s ease-in-out infinite}
 .tbc-arrow{display:inline-flex;align-items:center;gap:14px;background:var(--gold2);color:#120f06;padding:10px 26px 10px 18px;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%);font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.18em;font-size:clamp(18px,2.4vw,28px)}
+
+/* mini mikuni gimmicks */
+.mm{position:fixed;z-index:60;pointer-events:none;width:64px;height:64px;border-radius:50%;background-size:cover;box-shadow:0 6px 18px rgba(0,0,0,.45);border:3px solid var(--y);left:0;top:0;will-change:transform}
+.mm.rich{border-color:var(--gold2);box-shadow:0 0 20px rgba(212,175,55,.7)}
+.bub{position:absolute;bottom:100%;left:50%;transform:translate(-50%,-8px);background:#fff;color:#0b0b0c;font-weight:900;font-size:12px;white-space:nowrap;padding:6px 10px;border-radius:12px;opacity:0;transition:opacity .25s;font-family:'Zen Kaku Gothic New',sans-serif}
+.bub:after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#fff}
+.bub.show{opacity:1}
+.peek{position:fixed;z-index:58;width:110px;height:110px;border:0;padding:0;border-radius:50%;background-size:cover;cursor:pointer;border:4px solid var(--y);box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+.walker{position:fixed;z-index:57;bottom:84px;left:0;display:flex;align-items:flex-end;gap:2px;pointer-events:none}
+.walker .f{width:54px;height:54px;border-radius:50%;background-size:cover;border:3px solid var(--y);animation:bob .35s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-8px) rotate(6deg)}}
+.burst{position:fixed;z-index:61;pointer-events:none;width:30px;height:30px;border-radius:50%;background-size:cover;border:2px solid var(--y)}
+.pokes{position:fixed;left:14px;bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(11,11,12,.85);border:2px solid #3a3a3e;color:#fff;font-size:12px;font-weight:700;backdrop-filter:blur(6px);font-family:inherit;cursor:pointer}
+.pokes b{color:var(--y);font-size:15px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:#000;padding:18px 10px;position:relative}
+.strip:before,.strip:after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 10px,#2a220c 10px 22px)}
+.strip:before{top:4px}.strip:after{bottom:4px}
+.strip figure{margin:0;position:relative;overflow:hidden;aspect-ratio:1}
+.strip img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.25) saturate(1.2);transition:transform .6s}
+.strip figure:hover img{transform:scale(1.08)}
+.strip figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:12px;font-weight:700;color:#f7e7a1}
+@media (prefers-reduced-motion:reduce){.mm,.peek,.walker,.burst{display:none!important}}
 </style>
 </head>
 <body>
@@ -198,6 +220,14 @@ h1,h2,h3,p{margin:0}
 <img src="assets/sequel.jpg" alt="続編『三國、成金になるってよ。』ポスター" style="display:block;width:100%;aspect-ratio:1122/1402;object-fit:cover;border:2px solid var(--gold2);box-shadow:0 30px 90px rgba(212,175,55,.25);transform:rotate(-2deg)">
 </div>
 </div>
+<div class="wrap" style="position:relative;margin-top:clamp(40px,6vw,72px)">
+<p class="osw" style="color:var(--gold2);letter-spacing:.3em;font-size:12px;margin-bottom:14px">SCENE PHOTOS — SEQUEL</p>
+<div class="strip">
+<figure><img src="assets/seq_face.jpg" alt="サングラスの三國"><figcaption>「ここは、俺が出す。」</figcaption></figure>
+<figure><img src="assets/seq_curry.jpg" alt="全部のせスープカレー"><figcaption>トッピング全部のせ</figcaption></figure>
+<figure><img src="assets/seq_street.jpg" alt="雪のすすきの"><figcaption>雪のすすきの、午前0時</figcaption></figure>
+</div>
+</div>
 <div style="position:relative;display:flex;justify-content:flex-end;margin-top:clamp(48px,7vw,90px);padding-right:var(--pad)">
 <div class="tbc-arrow" style="animation:slideIn 1s ease both">TO BE CONTINUED<svg aria-hidden="true" width="34" height="18" viewBox="0 0 34 18"><path d="M0 9h28M20 1l10 8-10 8" fill="none" stroke="#120f06" stroke-width="3"/></svg></div>
 </div>
@@ -303,6 +333,8 @@ MIKUNI DOKURITSU COMMITTEE PRESENTS　A SHOTA SASAKI FILM　"MIKUNI, DOKURITSU S
 <p>※本作はフィクションであり、実在の映画・団体・映画祭とは関係のないパロディです。</p>
 </footer>
 
+<button class="pokes" id="pokes" type="button" title="押すと三國を追い払う／呼び戻す">つついた三國 <b id="pokeN">0</b> 回 ・ <span id="mmState">追い払う</span></button>
+<div class="mm" id="mm" aria-hidden="true"><span class="bub" id="mmBub"></span></div>
 <button class="snd" id="snd" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sndTxt">♪ 音楽を流す</span></button>
 <audio id="bgmMain" src="assets/music/main.mp3" loop preload="none"></audio>
 <audio id="bgmRich" src="assets/music/narikin.mp3" loop preload="none"></audio>
@@ -344,6 +376,58 @@ MIKUNI DOKURITSU COMMITTEE PRESENTS　A SHOTA SASAKI FILM　"MIKUNI, DOKURITSU S
   btn.addEventListener('click',function(){on=!on;btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);txt.textContent=on?'♪ 音楽を止める':'♪ 音楽を流す';
     if(on){cur=want();cur.play().catch(function(){});fade(cur,.8,800);}else{fade(A,0,500);fade(B,0,500);}});
   addEventListener('scroll',sync,{passive:true});
+
+  /* ---- mini mikuni ---- */
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  var F1='assets/mini/mikuni.png',F2='assets/mini/narikin.png',mm=document.getElementById('mm'),bub=document.getElementById('mmBub'),
+      pokeN=document.getElementById('pokeN'),mmState=document.getElementById('mmState'),pokes=0,active=true,
+      tx=innerWidth*.7,ty=innerHeight*.6,x=tx,y=ty,t=0,lastMove=Date.now();
+  var LINES=['独立するってよ。','カレーおごって','前売券、買った？','見てるよ','辛さ3番で','まだスクロールする？','つつかないで','監督、次の作品は？'],
+      RICH=['ここは俺が出す','トッピング全部のせで','札束、あったかい','成金になるってよ。','グラサン似合う？'];
+  function isRich(){return inZone(rich)||inZone(document.getElementById('sequel'));}
+  function face(){return isRich()?F2:F1;}
+  function say(txt,el,ms){el=el||bub;el.textContent=txt;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show')},ms||1800);}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  addEventListener('pointermove',function(e){tx=e.clientX+26;ty=e.clientY+26;lastMove=Date.now();},{passive:true});
+  addEventListener('touchstart',function(e){var p=e.touches[0];tx=p.clientX-80;ty=p.clientY-90;lastMove=Date.now();},{passive:true});
+  (function loop(){t+=.03;
+    if(Date.now()-lastMove>2500){tx=innerWidth*(.5+.38*Math.sin(t*.7));ty=innerHeight*(.45+.3*Math.sin(t*1.3));}
+    x+=(tx-x)*.08;y+=(ty-y)*.08;var r=isRich();
+    mm.style.backgroundImage='url('+(r?F2:F1)+')';mm.classList.toggle('rich',r);
+    mm.style.transform='translate('+(x-32)+'px,'+(y-32)+'px) rotate('+(Math.sin(t*4)*8)+'deg)';
+    requestAnimationFrame(loop);})();
+  setInterval(function(){if(active)say(pick(isRich()?RICH:LINES));},6500);
+  function bump(){pokes++;pokeN.textContent=pokes;}
+  // click/tap burst
+  addEventListener('click',function(e){if(!active||e.target.closest('a,button,input,video,label'))return;
+    for(var i=0;i<7;i++){var b=document.createElement('div');b.className='burst';b.style.backgroundImage='url('+face()+')';document.body.appendChild(b);
+      var a=Math.random()*Math.PI*2,d=60+Math.random()*90,X=e.clientX-15,Y=e.clientY-15;
+      b.animate([{transform:'translate('+X+'px,'+Y+'px) scale(.4)',opacity:1},{transform:'translate('+(X+Math.cos(a)*d)+'px,'+(Y+Math.sin(a)*d+40)+'px) scale(1) rotate('+(Math.random()*720-360)+'deg)',opacity:0}],{duration:900+Math.random()*400,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=(function(n){return function(){n.remove()}})(b);}
+    say(pick(['いてっ','なに？','呼んだ？','カレーかと思った']));bump();});
+  // peekaboo from edges
+  function peek(){if(!active)return schedulePeek();
+    var p=document.createElement('button');p.className='peek';p.type='button';p.setAttribute('aria-label','ミニ三國');p.style.backgroundImage='url('+face()+')';
+    var side=pick(['left','right','bottom']),pos=15+Math.random()*60,hid,shown;
+    if(side==='left'){p.style.left='0';p.style.top=pos+'vh';hid='translateX(-130px) rotate(-30deg)';shown='translateX(-30px) rotate(20deg)';}
+    else if(side==='right'){p.style.right='0';p.style.top=pos+'vh';hid='translateX(130px) rotate(30deg)';shown='translateX(30px) rotate(-20deg)';}
+    else{p.style.bottom='0';p.style.left=pos+'vw';hid='translateY(130px)';shown='translateY(35px)';}
+    p.style.transform=hid;var bb=document.createElement('span');bb.className='bub';p.appendChild(bb);document.body.appendChild(p);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){p.style.transform=shown;say(pick(isRich()?RICH:['……独立するってよ','ばあ','見つけた？','ここにもいるよ']),bb,2400);});});
+    var gone=false;function hide(){if(gone)return;gone=true;p.style.transform=hid;setTimeout(function(){p.remove()},700);schedulePeek();}
+    p.addEventListener('click',function(e){e.stopPropagation();bump();say(pick(['見つかった！','バレた','くすぐったい']),bb,900);setTimeout(hide,500);});
+    setTimeout(hide,3000);}
+  function schedulePeek(){setTimeout(peek,7000+Math.random()*9000);}
+  schedulePeek();
+  // walker across the bottom
+  function walk(){if(active){var w=document.createElement('div');w.className='walker';
+    w.innerHTML='<div class="f" style="background-image:url('+face()+')"></div><svg width="40" height="26" viewBox="0 0 40 26" aria-hidden="true"><path d="M2 8h36c0 9-8 16-18 16S2 17 2 8z" fill="#f5f3ea"/><path d="M5 8h30c-1 4-6 7-15 7S6 12 5 8z" fill="#c9862e"/><circle cx="14" cy="8" r="3" fill="#e9452b"/><circle cx="25" cy="7" r="3" fill="#7fb24a"/></svg>';
+    document.body.appendChild(w);var dir=Math.random()<.5,W=innerWidth+160;
+    w.animate([{transform:'translateX('+(dir?-140:W)+'px)'+(dir?'':' scaleX(-1)')},{transform:'translateX('+(dir?W:-140)+'px)'+(dir?'':' scaleX(-1)')}],{duration:9000,easing:'linear'}).onfinish=function(){w.remove();};}
+    setTimeout(walk,18000+Math.random()*14000);}
+  setTimeout(walk,9000);
+  document.getElementById('pokes').addEventListener('click',function(e){e.stopPropagation();active=!active;mm.style.display=active?'':'none';mmState.textContent=active?'追い払う':'呼び戻す';});
+  setTimeout(function(){say('三國、独立するってよ。',bub,2600)},1500);
+  }
   var v=document.querySelector('video');if(v){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});}
 })();
 </script>
