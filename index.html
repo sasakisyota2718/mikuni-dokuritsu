@@ -74,6 +74,11 @@ h1,h2,h3,p{margin:0}
 .snd .eq{display:flex;gap:3px;align-items:flex-end;height:16px}.snd .eq i{width:3px;background:var(--y);height:4px;border-radius:2px}
 .snd.on .eq i{animation:eq .9s ease-in-out infinite}.snd.on .eq i:nth-child(2){animation-delay:.2s}.snd.on .eq i:nth-child(3){animation-delay:.4s}.snd.on .eq i:nth-child(4){animation-delay:.6s}
 @keyframes eq{0%,100%{height:4px}50%{height:16px}}
+
+@keyframes tbc{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes slideIn{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}
+.tbc-blink{animation:tbc 1.6s ease-in-out infinite}
+.tbc-arrow{display:inline-flex;align-items:center;gap:14px;background:var(--gold2);color:#120f06;padding:10px 26px 10px 18px;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%);font-family:'Oswald',sans-serif;font-weight:500;letter-spacing:.18em;font-size:clamp(18px,2.4vw,28px)}
 </style>
 </head>
 <body>
@@ -81,7 +86,7 @@ h1,h2,h3,p{margin:0}
 <header class="nav" style="position:absolute;top:0;left:0;right:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:24px var(--pad);font-weight:700;letter-spacing:.12em;font-size:13px">
 <div class="dela" style="font-size:18px;letter-spacing:.04em;color:#fff">三國、独立するってよ。</div>
 <nav style="display:flex;flex-wrap:wrap;gap:22px">
-<a href="#story">STORY</a><a href="#trailer">TRAILER</a><a href="#sapporo">SAPPORO</a><a href="#narikin">その後</a><a href="#director">DIRECTOR</a><a href="#credit">CREDIT</a><a href="#ticket" style="color:var(--y)">前売券</a>
+<a href="#story">STORY</a><a href="#trailer">TRAILER</a><a href="#sapporo">SAPPORO</a><a href="#narikin">その後</a><a href="#sequel">続編</a><a href="#director">DIRECTOR</a><a href="#credit">CREDIT</a><a href="#ticket" style="color:var(--y)">前売券</a>
 </nav>
 </header>
 
@@ -172,11 +177,29 @@ h1,h2,h3,p{margin:0}
 <div class="rich"><p class="osw" style="color:var(--gold2);font-size:13px;letter-spacing:.2em">CASE 03</p><h3 class="dela" style="font-size:21px;color:#f7e7a1">雪まつりに自分の雪像</h3><p style="font-size:15px;line-height:1.8;color:#cfc4a0">高さ5m。もちろんカレーを食べているポーズ。</p></div>
 <div class="rich"><p class="osw" style="color:var(--gold2);font-size:13px;letter-spacing:.2em">CASE 04</p><h3 class="dela" style="font-size:21px;color:#f7e7a1">札束で暖をとる</h3><p style="font-size:15px;line-height:1.8;color:#cfc4a0">北海道の冬は寒い。灯油代は、もう気にしない。</p></div>
 </div>
-<div style="align-self:center;text-align:center;border:2px solid var(--gold2);padding:26px 40px;display:flex;flex-direction:column;gap:8px;background:rgba(20,15,4,.8)">
-<p class="osw" style="color:var(--gold2);letter-spacing:.3em;font-size:12px">COMING SOON — SEQUEL</p>
-<p class="dela gold" style="font-size:clamp(24px,3.4vw,40px)">『三國、成金になるってよ。』</p>
-<p style="font-size:14px;color:#d8cfae">2031年冬、すすきのから全国へ（たぶん）</p>
 </div>
+</section>
+
+<!-- TO BE CONTINUED -->
+<section id="sequel" class="sec" style="position:relative;overflow:hidden;background:#050403;border-top:1px solid #2a220c">
+<div aria-hidden="true" style="position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(212,175,55,.18),transparent 60%)"></div>
+<div class="wrap" style="position:relative;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:22px">
+<p class="osw tbc-blink" style="color:var(--gold2);letter-spacing:.35em;font-size:13px">SEQUEL ANNOUNCED</p>
+<h2 class="dela gold" style="font-size:clamp(34px,5vw,64px);line-height:1.2">三國、<br>成金になるってよ。</h2>
+<p class="mincho" style="font-size:clamp(17px,1.9vw,22px);line-height:1.9;color:#efe3b8">独立から3年。<br>トッピングは、もう迷わない。</p>
+<p style="font-size:16px;line-height:2;color:#cfc4a0">雪のすすきの。ネオンの下、金のジャケットで現れた男の手には、具が山盛りのスープカレー。あの日の噂は、まだ終わっていなかった。</p>
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+<p class="mincho" style="font-size:15px;letter-spacing:.3em;color:#e6dcc0">佐々木翔太 監督作品</p>
+<p class="dela gold" style="font-size:clamp(24px,3vw,36px)">2031年冬 公開予定（たぶん）</p>
+</div>
+</div>
+<div style="flex:1 1 360px;min-width:0;max-width:480px;margin:0 auto">
+<img src="assets/sequel.jpg" alt="続編『三國、成金になるってよ。』ポスター" style="display:block;width:100%;aspect-ratio:1122/1402;object-fit:cover;border:2px solid var(--gold2);box-shadow:0 30px 90px rgba(212,175,55,.25);transform:rotate(-2deg)">
+</div>
+</div>
+<div style="position:relative;display:flex;justify-content:flex-end;margin-top:clamp(48px,7vw,90px);padding-right:var(--pad)">
+<div class="tbc-arrow" style="animation:slideIn 1s ease both">TO BE CONTINUED<svg aria-hidden="true" width="34" height="18" viewBox="0 0 34 18"><path d="M0 9h28M20 1l10 8-10 8" fill="none" stroke="#120f06" stroke-width="3"/></svg></div>
 </div>
 </section>
 
@@ -315,7 +338,8 @@ MIKUNI DOKURITSU COMMITTEE PRESENTS　A SHOTA SASAKI FILM　"MIKUNI, DOKURITSU S
   var btn=document.getElementById('snd'),txt=document.getElementById('sndTxt'),A=document.getElementById('bgmMain'),B=document.getElementById('bgmRich'),on=false,cur=A,rich=document.getElementById('narikin');
   A.volume=0;B.volume=0;
   function fade(a,to,ms){var st=a.volume,t0=performance.now();(function f(t){var k=Math.max(0,Math.min(1,(t-t0)/ms));a.volume=st+(to-st)*k;if(k<1)requestAnimationFrame(f);else if(to===0)a.pause();})(t0);}
-  function want(){var r=rich.getBoundingClientRect();return (r.top<innerHeight*.55&&r.bottom>innerHeight*.45)?B:A;}
+  function inZone(el){var r=el.getBoundingClientRect();return r.top<innerHeight*.55&&r.bottom>innerHeight*.45;}
+  function want(){return (inZone(rich)||inZone(document.getElementById('sequel')))?B:A;}
   function sync(){if(!on)return;var w=want();if(w!==cur){var old=cur;cur=w;fade(old,0,900);cur.play().catch(function(){});fade(cur,.8,900);}}
   btn.addEventListener('click',function(){on=!on;btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);txt.textContent=on?'♪ 音楽を止める':'♪ 音楽を流す';
     if(on){cur=want();cur.play().catch(function(){});fade(cur,.8,800);}else{fade(A,0,500);fade(B,0,500);}});
